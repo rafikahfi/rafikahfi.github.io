@@ -1,0 +1,16 @@
+export const TOOLKIT_DATA = [
+  { id: "html", name: "HTML", iconKey: "html", hoverColor: "#E34F26" },
+  { id: "css", name: "CSS", iconKey: "css", hoverColor: "#1572B6" },
+  { id: "javascript", name: "JavaScript", iconKey: "javascript", hoverColor: "#F7DF1E" },
+  { id: "bootstrap", name: "Bootstrap", iconKey: "bootstrap", hoverColor: "#7952B3" },
+  { id: "tailwind", name: "Tailwind", iconKey: "tailwind", hoverColor: "#06B6D4" },
+  { id: "vite", name: "Vite", iconKey: "vite", hoverColor: "#646CFF" },
+  { id: "reactjs", name: "React.js", iconKey: "react", hoverColor: "#61DAFB" },
+  { id: "typescript", name: "TypeScript", iconKey: "typescript", hoverColor: "#3178C6" },
+  { id: "mongodb", name: "MongoDB", iconKey: "mongodb", hoverColor: "#47A248" },
+  { id: "expressjs", name: "ExpressJS", iconKey: "express", hoverColor: "#000000" },
+  { id: "nodejs", name: "NodeJS", iconKey: "nodejs", hoverColor: "#5FA04E" },
+  { id: "supabase", name: "Supabase", iconKey: "supabase", hoverColor: "#3ECF8E" },
+  { id: "vercel", name: "Vercel", iconKey: "vercel", hoverColor: "#000000" },
+  { id: "netlify", name: "Netlify", iconKey: "netlify", hoverColor: "#00C7B7" },
+];

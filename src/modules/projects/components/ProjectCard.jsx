@@ -1,33 +1,39 @@
 export default function ProjectCard({ project }) {
   return (
-    <article className="group border border-black bg-brand-red flex flex-col justify-center items-center rounded-md overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl">
-      {/* Project Image */}
-      <div className="w-full h-64 overflow-hidden">
+    <a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group border border-black bg-brand-red flex w-full sm:w-[calc(50%-1rem)] flex-col rounded-md overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl"
+    >
+      {/* Full-Bleed Project Image */}
+      <div className="w-full aspect-video overflow-hidden bg-black/10">
         <img
           src={project.image}
           alt={`Screenshot preview of ${project.title}`}
-          className="w-full h-full block object-cover"
+          className="w-full h-full block object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
       </div>
 
       {/* Project Details */}
-      <div className="w-full text-center py-4 text-xl border-t-4 border-brand-blue">
+      <div className="w-full text-center py-4 text-xl">
         <code
           aria-hidden="true"
           className="text-brand-yellow opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         >
-          &lt; {""}
+          &lt;{" "}
         </code>
-        <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-brand-cream mx-1">
-          {project.title}
-        </a>
+
+        <span className="text-brand-cream mx-1">{project.title}</span>
+
         <code
           aria-hidden="true"
           className="text-brand-yellow opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         >
-          {""} /&gt;
+          {" "}
+          /&gt;
         </code>
       </div>
-    </article>
+    </a>
   );
 }

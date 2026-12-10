@@ -3,7 +3,11 @@ import ProjectCard from "./components/ProjectCard";
 
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="mb-16 -mt-10 md:mt-0 ">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="mb-16 -mt-10 md:mt-0 min-h-screen flex flex-col justify-center"
+    >
       <h2 id="projects-heading" className="text-brand-blue text-center text-3xl md:text-4xl mb-16 font-bold">
         These are some of my projects
       </h2>

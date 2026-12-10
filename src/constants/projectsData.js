@@ -1,31 +1,19 @@
 import project1Img from "../assets/images/project-1.png";
-import project2Img from "../assets/images/project-2.png";
-import project3Img from "../assets/images/project-3.png";
-import project4Img from "../assets/images/project-4.png";
+import project3Img from "../assets/images/project-2.png";
 
 export const projectsData = [
   {
     id: 1,
-    title: "Landing Page",
+    title: "UangJajan",
     image: project1Img,
-    link: "https://github.com/rafikahfi",
+    status: "completed",
+    link: "https://rafikahfi.github.io/uangjajan-landingpage/",
   },
   {
     id: 2,
-    title: "Company Profile",
-    image: project2Img,
-    link: "https://github.com/rafikahfi",
-  },
-  {
-    id: 3,
-    title: "Thesis Project",
+    title: "CariStudio",
     image: project3Img,
-    link: "https://github.com/rafikahfi",
-  },
-  {
-    id: 4,
-    title: "Build a Playing Cards",
-    image: project4Img,
-    link: "https://github.com/rafikahfi",
+    status: "coming-soon",
+    link: null,
   },
 ];
