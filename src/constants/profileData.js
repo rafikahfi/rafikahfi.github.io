@@ -1,7 +1,7 @@
 export const generalInfo = [
   {
     id: 1,
-    term: "Born",
+    term: "Date of Birth",
     description: "Jakarta, 25 Dec 2002",
   },
   {
