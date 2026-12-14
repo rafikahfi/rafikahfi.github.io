@@ -28,7 +28,7 @@ export const profileMeta = {
   badgeLabel: "Profile / 2026",
   availabilityText: "Available for select opportunities",
   email: "rafikahfi01@gmail.com",
-  portraitImage: "/assets/rafi-profile.png",
+  portraitImage: "/assets/profile.png",
   portraitAlt: "Rafi Kahfi Yugi",
   copyright: "© 2026 rafikahfi. All rights reserved.",
 };

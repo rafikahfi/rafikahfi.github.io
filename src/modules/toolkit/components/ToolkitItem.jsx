@@ -15,6 +15,7 @@ import {
   SiVercel,
   SiVite,
 } from "react-icons/si";
+import Reveal from "../../../components/Reveal";
 
 const ICON_MAP = {
   html: SiHtml5,
@@ -33,22 +34,29 @@ const ICON_MAP = {
   netlify: SiNetlify,
 };
 
-export default function ToolkitItem({ item }) {
+export default function ToolkitItem({ item, index }) {
   const [isHovered, setIsHovered] = useState(false);
   const IconComponent = ICON_MAP[item.iconKey] ?? SiHtml5;
+  const orderNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <div
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group flex flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
-    >
-      <IconComponent
-        aria-hidden="true"
-        style={{ color: isHovered ? item.hoverColor : "#171717" }}
-        className="h-11 w-11 transition-colors duration-200 sm:h-12 sm:w-12"
-      />
-      <span className="mt-2.5 text-sm font-medium text-neutral-900">{item.name}</span>
-    </div>
+    <Reveal className="tool-item" delay={(index % 7) * 45}>
+      <div
+        role="group"
+        aria-label={`${item.name}, item ${orderNumber}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="flex h-full w-full flex-col justify-between"
+      >
+        <span className="tool-mark" aria-hidden="true">
+          <IconComponent
+            style={{ color: isHovered ? item.hoverColor : "currentColor" }}
+            className="h-8 w-8 transition-colors duration-200"
+          />
+        </span>
+        <span>{item.name}</span>
+        <i aria-hidden="true">{orderNumber}</i>
+      </div>
+    </Reveal>
   );
 }

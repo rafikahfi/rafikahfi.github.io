@@ -4,7 +4,7 @@ export const projectsData = [
     indexLabel: "01 / 02",
     title: "CariStudio",
     description: "A focused discovery platform that helps musicians find the right rehearsal studio across Bekasi.",
-    image: "/assets/caristudio.png",
+    image: "/assets/caristudio4.png",
     imageAlt: "CariStudio website interface",
     visualClass: "caristudio-visual",
     tags: ["Product Design", "Frontend", "React"],

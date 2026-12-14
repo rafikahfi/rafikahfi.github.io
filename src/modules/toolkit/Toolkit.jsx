@@ -1,24 +1,24 @@
+import Reveal from "../../components/Reveal";
+import SectionLabel from "../../components/SectionLabel";
 import { TOOLKIT_DATA } from "../../constants/toolkitData";
 import ToolkitItem from "./components/ToolkitItem";
 
 export default function Toolkit() {
   return (
-    <section
-      id="toolkit"
-      aria-labelledby="toolkit-heading"
-      className="mx-auto min-h-screen w-[90%] max-w-4xl py-16 md:w-4/5"
-    >
-      <h2 id="toolkit-heading" className="mb-12 text-center text-3xl font-bold text-brand-blue md:text-4xl">
-        My Toolkit
-      </h2>
+    <section className="section toolkit-section" id="toolkit" aria-labelledby="toolkit-heading">
+      <Reveal>
+        <SectionLabel index="02">Capabilities</SectionLabel>
+      </Reveal>
 
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12">
-        {TOOLKIT_DATA.map((item) => (
-          <div
-            key={item.id}
-            className="flex w-[calc(50%-0.75rem)] justify-center sm:w-[calc(33.333%-1rem)] md:w-[calc(20%-1.6rem)]"
-          >
-            <ToolkitItem item={item} />
+      <Reveal className="toolkit-heading">
+        <h2 id="toolkit-heading">My Toolkit</h2>
+        <p>A practical stack for turning considered ideas into fast, accessible, and maintainable products.</p>
+      </Reveal>
+
+      <div className="tool-grid" role="list" aria-label="Development tools and technologies">
+        {TOOLKIT_DATA.map((item, index) => (
+          <div role="listitem" key={item.id} className="contents">
+            <ToolkitItem item={item} index={index} />
           </div>
         ))}
       </div>

@@ -1,18 +1,23 @@
+import Reveal from "../../components/Reveal";
+import SectionLabel from "../../components/SectionLabel";
 import AboutContent from "./components/AboutContent";
 import Contact from "./components/Contact";
 import ProfileSidebar from "./components/ProfileSidebar";
 
 export default function About() {
   return (
-    <section className="w-full max-w-300 mx-auto px-6 md:px-20 mb-12">
-      <div className="flex flex-col md:flex-row gap-8 items-start">
-        <div className="w-full md:flex-2">
+    <section className="section about-section" id="about" aria-label="About and connect">
+      <Reveal>
+        <SectionLabel index="03">About &amp; connect</SectionLabel>
+      </Reveal>
+
+      <div className="about-grid">
+        <div>
           <AboutContent />
           <Contact />
         </div>
-        <div className="w-full md:flex-1">
-          <ProfileSidebar />
-        </div>
+
+        <ProfileSidebar />
       </div>
     </section>
   );
