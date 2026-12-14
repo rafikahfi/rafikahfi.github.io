@@ -20,3 +20,36 @@ export const generalInfo = [
     description: "Running and Music",
   },
 ];
+
+export const profileMeta = {
+  brandName: "rafikahfi",
+  fullName: "Rafi Kahfi Yugi",
+  role: "Web Developer",
+  badgeLabel: "Profile / 2026",
+  availabilityText: "Available for select opportunities",
+  email: "rafikahfi01@gmail.com",
+  portraitImage: "/assets/rafi-profile.png",
+  portraitAlt: "Rafi Kahfi Yugi",
+  copyright: "© 2026 rafikahfi. All rights reserved.",
+};
+
+export const socialLinks = [
+  {
+    id: "github",
+    name: "GitHub",
+    href: "https://github.com/rafikahfi",
+    ariaLabel: "Visit Rafi Kahfi Yugi's GitHub profile",
+  },
+  {
+    id: "linkedin",
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/rkahfiy/",
+    ariaLabel: "Visit Rafi Kahfi Yugi's LinkedIn profile",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    href: "https://www.instagram.com/rkahfiy/",
+    ariaLabel: "Visit Rafi Kahfi Yugi's Instagram profile",
+  },
+];

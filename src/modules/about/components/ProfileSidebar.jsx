@@ -1,4 +1,4 @@
-import profileImg from "../../../assets/images/profile.png";
+import profileImg from "../../../../public/assets/profile-cartoon.png";
 import { generalInfo } from "../../../constants/profileData";
 export default function ProfileSidebar() {
   return (

@@ -1,4 +1,4 @@
-import cartoonProfile from "../../assets/images/profile-cartoon.png";
+import cartoonProfile from "../../../public/assets/profile-cartoon.png";
 
 export default function Hero() {
   return (

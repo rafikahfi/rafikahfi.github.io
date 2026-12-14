@@ -1,19 +1,25 @@
-import project1Img from "../assets/images/project-1.png";
-import project3Img from "../assets/images/project-2.png";
-
 export const projectsData = [
   {
     id: 1,
+    indexLabel: "01 / 02",
     title: "CariStudio",
-    image: project3Img,
-    status: "coming-soon",
+    description: "A focused discovery platform that helps musicians find the right rehearsal studio across Bekasi.",
+    image: "/assets/caristudio.png",
+    imageAlt: "CariStudio website interface",
+    visualClass: "caristudio-visual",
+    tags: ["Product Design", "Frontend", "React"],
+    status: "completed",
     link: "https://caristudio.vercel.app/",
   },
-
   {
     id: 2,
+    indexLabel: "02 / 02",
     title: "UangJajan",
-    image: project1Img,
+    description: "A friendly personal finance experience for tracking spending, building habits, and reaching goals.",
+    image: "/assets/uangjajan.png",
+    imageAlt: "UangJajan finance dashboard interface",
+    visualClass: "uangjajan-visual",
+    tags: ["UX / UI", "Web App", "Full Stack"],
     status: "completed",
     link: "https://rafikahfi.github.io/uangjajan-landingpage/",
   },
