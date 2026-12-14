@@ -869,16 +869,19 @@ footer {
   justify-content: space-between;
   border-top: 1px solid var(--line);
 }
+
 footer p,
 .back-top {
   color: var(--muted);
   font-size: 0.66rem;
 }
+
 .back-top {
   display: flex;
   align-items: center;
   gap: 7px;
 }
+
 .back-top svg {
   transform: rotate(-45deg);
 }

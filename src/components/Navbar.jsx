@@ -1,108 +1,94 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+const NAV_ITEMS = [
+  { href: "#projects", label: "Projects", index: "01" },
+  { href: "#about", label: "About Me", index: "02" },
+  { href: "#contact", label: "Contact", index: "03" },
+];
+
+function MenuIcon({ open }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {open ? (
+        <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      ) : (
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      )}
+    </svg>
+  );
+}
+
+export default function Navbar({ brandName = "rafikahfi" }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-brand-cream/90 backdrop-blur-md transition-shadow shadow-sm">
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-16 py-4 flex justify-between items-center">
-        <a href="#" className="font-extrabold text-2xl text-brand-blue">
-          rafikahfi.
-        </a>
+    <>
+      <header className={scrolled ? "site-header scrolled" : "site-header"}>
+        <div className="nav-wrap">
+          <a href="#top" className="brand" aria-label={`${brandName} home`} onClick={closeMenu}>
+            {brandName}
+            <span>.</span>
+          </a>
 
-        {/* Desktop Navigation */}
-        <nav aria-label="Main Navigation" className="hidden md:block">
-          <ul className="flex gap-2">
-            <li>
-              <a
-                href="#projects"
-                className="px-4 py-2 rounded-full font-medium text-brand-blue hover:bg-brand-blue hover:text-brand-cream transition-colors"
-              >
-                Projects
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {NAV_ITEMS.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
               </a>
-            </li>
-            <li>
-              <a
-                href="#about-me"
-                className="px-4 py-2 rounded-full font-medium text-brand-blue hover:bg-brand-blue hover:text-brand-cream transition-colors"
-              >
-                About Me
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className="px-4 py-2 rounded-full font-medium text-brand-blue hover:bg-brand-blue hover:text-brand-cream transition-colors"
-                rel="noopener noreferrer"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </nav>
+            ))}
+          </nav>
 
-        {/* Hamburger Menu Button (Mobile) */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue p-2 rounded-full cursor-pointer"
-          aria-label={isOpen ? "Close Menu Navigation" : "Open Menu Navigation"}
-          aria-expanded={isOpen}
-        >
-          <svg
-            className={`w-6 h-6 transition-transform duration-300 ${isOpen ? "rotate-90 scale-110" : "rotate-0 scale-100"}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
+          <button
+            type="button"
+            className="menu-button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
-            {isOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {/* Mobile Navigation Dropdown */}
-      <nav
-        aria-label="Mobile Navigation"
-        className={`absolute top-full left-0 w-full bg-brand-cream shadow-dropdown-bottom md:hidden grid transition-all duration-300 ease-in-out ${
-          isOpen ? "grid-rows-[1fr] opacity-100 pointer-events-auto" : "grid-rows-[0fr] opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <ul className="flex flex-col gap-2 px-6 py-4 text-center">
-            <li>
-              <a
-                href="#projects"
-                onClick={() => setIsOpen(false)}
-                className="text-brand-blue py-2.5 font-medium hover:bg-brand-blue hover:text-brand-cream transition-colors block rounded-lg"
-              >
-                Projects
-              </a>
-            </li>
-            <li>
-              <a
-                href="#about-me"
-                onClick={() => setIsOpen(false)}
-                className="text-brand-blue py-2.5 font-medium hover:bg-brand-blue hover:text-brand-cream transition-colors block rounded-lg"
-              >
-                About Me
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                onClick={() => setIsOpen(false)}
-                className="text-brand-blue py-2.5 font-medium hover:bg-brand-blue hover:text-brand-cream transition-colors block rounded-lg"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
+            <MenuIcon open={menuOpen} />
+          </button>
         </div>
-      </nav>
-    </header>
+      </header>
+
+      <div id="mobile-navigation-drawer" className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
+        <nav aria-label="Mobile navigation">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} tabIndex={menuOpen ? 0 : -1} onClick={closeMenu}>
+              <span>{item.index}</span> {item.label}
+            </a>
+          ))}
+        </nav>
+        <p>Available for thoughtful digital projects.</p>
+      </div>
+    </>
   );
 }
