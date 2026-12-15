@@ -1,5 +1,12 @@
+import { useState } from "react";
 import Reveal from "../../../components/Reveal";
 import { profileMeta, socialLinks } from "../../../constants/profileData";
+
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  message: "",
+};
 
 function ArrowUpRight({ size = 16, className = "" }) {
   return (
@@ -49,9 +56,47 @@ function SocialIcon({ name }) {
 
 export default function Contact() {
   const emailAddress = profileMeta.email || "rafikahfi01@gmail.com";
+  const safeSocialLinks = Array.isArray(socialLinks) ? socialLinks : [];
+  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [status, setStatus] = useState({ type: "", message: "" });
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status.message) {
+      setStatus({ type: "", message: "" });
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setStatus({
+        type: "error",
+        message: "Please fill in your name, email address, and message first.",
+      });
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+    const body = encodeURIComponent(`Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`);
+
+    window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+
+    setStatus({
+      type: "success",
+      message: "Your mail app should open with a pre-filled draft. You can also email me directly anytime.",
+    });
+    setFormData(INITIAL_FORM);
+  };
 
   return (
-    <Reveal delay={140} className="mt-18.75 md:mt-25" id="contact">
+    <Reveal delay={140} className="mt-18.75 md:mt-25 scroll-mt-24" id="contact">
       <div aria-labelledby="contact-heading">
         <p className="text-brand-blue uppercase tracking-[0.12em] text-[0.62rem] font-semibold">
           Let’s make something useful.
@@ -76,11 +121,108 @@ export default function Contact() {
           </a>
         </h3>
 
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          aria-label="Contact form"
+          className="mt-8.5 p-5.5 sm:p-7 bg-white border border-line rounded-[20px] shadow-[0_18px_50px_rgba(15,23,42,0.05)]"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5">
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="contact-name"
+                className="text-[0.68rem] font-semibold uppercase tracking-widest text-muted"
+              >
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Your name"
+                value={formData.name}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.75 rounded-xl border border-line bg-paper/60 text-[0.88rem] text-ink placeholder:text-muted/70 transition-colors duration-200 focus:bg-white focus:border-brand-blue focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="contact-email"
+                className="text-[0.68rem] font-semibold uppercase tracking-widest text-muted"
+              >
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.75 rounded-xl border border-line bg-paper/60 text-[0.88rem] text-ink placeholder:text-muted/70 transition-colors duration-200 focus:bg-white focus:border-brand-blue focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="mt-4.5 flex flex-col gap-2">
+            <label
+              htmlFor="contact-message"
+              className="text-[0.68rem] font-semibold uppercase tracking-widest text-muted"
+            >
+              Messages
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={4}
+              placeholder="Tell me about your project, timeline, or idea..."
+              value={formData.message}
+              onChange={handleChange}
+              className="w-full px-3.5 py-3 rounded-xl border border-line bg-paper/60 text-[0.88rem] text-ink placeholder:text-muted/70 transition-colors duration-200 resize-y min-h-29 focus:bg-white focus:border-brand-blue focus:outline-none"
+            />
+          </div>
+
+          {status.message && (
+            <p
+              role="status"
+              aria-live="polite"
+              className={`mt-3.5 text-[0.78rem] leading-normal ${
+                status.type === "error" ? "text-[#b91c1c]" : "text-[#14734b]"
+              }`}
+            >
+              {status.message}
+            </p>
+          )}
+
+          <div className="mt-5.5 flex flex-wrap items-center justify-between gap-3.5">
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2.5 min-h-11.5 px-5.5 rounded-full bg-brand-blue text-white text-[0.82rem] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.22)] transition-all duration-200 hover:bg-brand-blue-dark hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span>Send Message</span>
+              <ArrowUpRight size={16} className="w-4 h-4 shrink-0" />
+            </button>
+
+            <span className="text-[0.72rem] text-muted">
+              Prefer direct email?{" "}
+              <a
+                href={`mailto:${emailAddress}`}
+                className="font-medium text-ink underline underline-offset-4 hover:text-brand-blue"
+              >
+                {emailAddress}
+              </a>
+            </span>
+          </div>
+        </form>
+
         <nav
-          className="flex flex-col max-[420px]:flex-col sm:flex-row flex-wrap gap-2 mt-9.5"
+          className="flex flex-col max-[420px]:flex-col sm:flex-row flex-wrap gap-2 mt-7"
           aria-label="Social media links"
         >
-          {socialLinks.map(({ id, name, href, ariaLabel }) => (
+          {safeSocialLinks.map(({ id, name, href, ariaLabel }) => (
             <a
               key={id || name}
               href={href}

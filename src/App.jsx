@@ -13,6 +13,19 @@ export default function App() {
     const elements = document.querySelectorAll(".reveal");
     if (!elements.length) return;
 
+    const revealHashTarget = () => {
+      if (!window.location.hash) return;
+      const target = document.querySelector(window.location.hash);
+      if (!target) return;
+
+      if (target.classList.contains("reveal")) {
+        target.classList.add("is-visible");
+      }
+      target.querySelectorAll(".reveal").forEach((el) => {
+        el.classList.add("is-visible");
+      });
+    };
+
     const revealInViewport = () => {
       elements.forEach((el) => {
         const rect = el.getBoundingClientRect();
@@ -20,6 +33,7 @@ export default function App() {
           el.classList.add("is-visible");
         }
       });
+      revealHashTarget();
     };
 
     const observer = new IntersectionObserver(
@@ -37,13 +51,18 @@ export default function App() {
     elements.forEach((el) => observer.observe(el));
     revealInViewport();
 
+    const handleHashChange = () => {
+      revealInViewport();
+      revealHashTarget();
+    };
+
     window.addEventListener("scroll", revealInViewport, { passive: true });
-    window.addEventListener("hashchange", revealInViewport);
+    window.addEventListener("hashchange", handleHashChange);
 
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", revealInViewport);
-      window.removeEventListener("hashchange", revealInViewport);
+      window.removeEventListener("hashchange", handleHashChange);
     };
   }, []);
 
