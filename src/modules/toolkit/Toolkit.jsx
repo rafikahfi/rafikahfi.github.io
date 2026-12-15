@@ -6,7 +6,7 @@ import ToolkitItem from "./components/ToolkitItem";
 export default function Toolkit() {
   return (
     <section
-      className="max-w-container mx-auto pt-[45px] md:pt-[85px] pb-[92px] md:pb-[130px] px-[22px] md:px-[30px]"
+      className="max-w-container mx-auto pt-11.25 md:pt-21.25 pb-23 md:pb-32.5 px-5.5 md:px-7.5"
       id="toolkit"
       aria-labelledby="toolkit-heading"
     >
@@ -14,7 +14,7 @@ export default function Toolkit() {
         <SectionLabel index="02">Capabilities</SectionLabel>
       </Reveal>
 
-      <Reveal className="grid grid-cols-1 md:grid-cols-[1fr_0.55fr] gap-[25px] md:gap-[100px] items-end my-[48px] md:mt-[65px] md:mb-[55px]">
+      <Reveal className="grid grid-cols-1 md:grid-cols-[1fr_0.55fr] gap-6.25 md:gap-25 items-end my-12 md:mt-16.25 md:mb-13.75">
         <h2
           id="toolkit-heading"
           className="font-display font-semibold text-[clamp(2.8rem,5.2vw,5.2rem)] leading-[1.02] tracking-[-0.065em]"

@@ -41,7 +41,7 @@ export default function ToolkitItem({ item, index }) {
 
   return (
     <Reveal
-      className="group relative min-h-[120px] sm:min-h-[142px] pt-[22px] px-[14px] pb-[16px] flex flex-col justify-between border-r border-b border-line transition-colors duration-250 hover:text-brand-blue hover:bg-[rgba(37,99,235,0.035)]"
+      className="group relative min-h-30 sm:min-h-35.5 pt-5.5 px-3.5 pb-4 flex flex-col justify-between border-r border-b border-line transition-colors duration-250 hover:text-brand-blue hover:bg-[rgba(37,99,235,0.035)]"
       delay={(index % 7) * 45}
     >
       <div
@@ -52,7 +52,7 @@ export default function ToolkitItem({ item, index }) {
         className="flex h-full w-full flex-col justify-between"
       >
         <span
-          className="inline-flex items-center justify-start font-display font-semibold text-[1.8rem] leading-none tracking-[-0.08em] origin-bottom-left transition-transform duration-250 group-hover:-translate-y-[3px] group-hover:scale-[1.08]"
+          className="inline-flex items-center justify-start font-display font-semibold text-[1.8rem] leading-none tracking-[-0.08em] origin-bottom-left transition-transform duration-250 group-hover:-translate-y-0.75 group-hover:scale-[1.08]"
           aria-hidden="true"
         >
           <IconComponent
@@ -64,7 +64,7 @@ export default function ToolkitItem({ item, index }) {
         <span className="text-[0.72rem] font-medium">{item.name}</span>
 
         <i
-          className="not-italic absolute right-[11px] top-[10px] text-[#a5a9b0] text-[0.46rem] leading-none"
+          className="not-italic absolute right-2.75 top-2.5 text-[#a5a9b0] text-[0.46rem] leading-none"
           aria-hidden="true"
         >
           {orderNumber}

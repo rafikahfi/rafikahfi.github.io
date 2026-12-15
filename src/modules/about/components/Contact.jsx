@@ -51,7 +51,7 @@ export default function Contact() {
   const emailAddress = profileMeta.email || "rafikahfi01@gmail.com";
 
   return (
-    <Reveal delay={140} className="mt-[75px] md:mt-[100px]" id="contact">
+    <Reveal delay={140} className="mt-18.75 md:mt-25" id="contact">
       <div aria-labelledby="contact-heading">
         <p className="text-brand-blue uppercase tracking-[0.12em] text-[0.62rem] font-semibold">
           Let’s make something useful.
@@ -59,25 +59,25 @@ export default function Contact() {
 
         <h3
           id="contact-heading"
-          className="mt-[16px] font-display font-semibold text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[1.05] tracking-[-0.06em]"
+          className="mt-4 font-display font-semibold text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[1.05] tracking-[-0.06em]"
         >
           Have a project in mind?
           <br />
           <a
             href={`mailto:${emailAddress}`}
             aria-label={`Send an email to ${emailAddress}`}
-            className="group inline-flex items-center gap-[12px] text-brand-blue"
+            className="group inline-flex items-center gap-3 text-brand-blue"
           >
             <span>Let’s talk.</span>
             <ArrowUpRight
               size={32}
-              className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-250 group-hover:translate-x-[5px] group-hover:-translate-y-[5px]"
+              className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-250 group-hover:translate-x-1.25 group-hover:-translate-y-1.25"
             />
           </a>
         </h3>
 
         <nav
-          className="flex flex-col max-[420px]:flex-col sm:flex-row flex-wrap gap-[8px] mt-[38px]"
+          className="flex flex-col max-[420px]:flex-col sm:flex-row flex-wrap gap-2 mt-9.5"
           aria-label="Social media links"
         >
           {socialLinks.map(({ id, name, href, ariaLabel }) => (
@@ -87,11 +87,11 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={ariaLabel || `Visit ${name} profile`}
-              className="flex items-center justify-between sm:justify-start gap-[9px] px-[13px] py-[10px] border border-line rounded-full text-[0.72rem] transition-all duration-200 hover:bg-ink hover:text-white hover:-translate-y-[2px]"
+              className="flex items-center justify-between sm:justify-start gap-2.25 px-3.25 py-2.5 border border-line rounded-full text-[0.72rem] transition-all duration-200 hover:bg-ink hover:text-white hover:-translate-y-0.5"
             >
               <SocialIcon name={name} />
               <span className="flex-1 sm:flex-initial">{name}</span>
-              <ArrowUpRight size={15} className="w-[15px] h-[15px] shrink-0" />
+              <ArrowUpRight size={15} className="w-3.75 h-3.75 shrink-0" />
             </a>
           ))}
         </nav>

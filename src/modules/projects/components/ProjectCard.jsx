@@ -30,46 +30,43 @@ export default function ProjectCard({ project }) {
         className="block"
       >
         <div
-          className={`project-glow relative h-[74vw] sm:h-[min(56vw,620px)] min-h-[320px] grid place-items-center p-[48px_22px] sm:p-[clamp(42px,7vw,95px)] overflow-hidden border border-line rounded-[17px] sm:rounded-[24px] ${visualBgClass}`}
+          className={`project-glow relative h-[74vw] sm:h-[min(56vw,620px)] min-h-80 grid place-items-center p-[48px_22px] sm:p-[clamp(42px,7vw,95px)] overflow-hidden border border-line rounded-[17px] sm:rounded-3xl ${visualBgClass}`}
         >
-          <span
-            className="absolute left-[22px] top-[22px] z-2 text-muted text-[0.58rem] tracking-[0.1em]"
-            aria-hidden="true"
-          >
+          <span className="absolute left-5.5 top-5.5 z-2 text-muted text-[0.58rem] tracking-widest" aria-hidden="true">
             {project.indexLabel}
           </span>
 
           <img
             src={project.image}
             alt={project.imageAlt || `${project.title} website interface`}
-            className="relative z-1 w-full sm:w-[min(90%,930px)] rounded-[10px] border border-[rgba(15,23,42,0.12)] shadow-[0_30px_60px_rgba(15,23,42,0.16)] transition-all duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035] group-hover:-translate-y-[5px] group-hover:shadow-[0_38px_75px_rgba(15,23,42,0.2)]"
+            className="relative z-1 w-full sm:w-[min(90%,930px)] rounded-[10px] border border-[rgba(15,23,42,0.12)] shadow-[0_30px_60px_rgba(15,23,42,0.16)] transition-all duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035] group-hover:-translate-y-1.25 group-hover:shadow-[0_38px_75px_rgba(15,23,42,0.2)]"
           />
 
           <span
-            className="absolute z-3 top-[18px] right-[18px] w-[48px] h-[48px] grid place-items-center rounded-full bg-white border border-line text-ink transition-all duration-250 group-hover:bg-brand-blue group-hover:text-white group-hover:rotate-[6deg]"
+            className="absolute z-3 top-4.5 right-4.5 w-12 h-12 grid place-items-center rounded-full bg-white border border-line text-ink transition-all duration-250 group-hover:bg-brand-blue group-hover:text-white group-hover:rotate-6"
             aria-hidden="true"
           >
             <ArrowUpRight size={22} />
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-[18px] md:gap-[50px] pt-[18px] md:pt-[25px] px-[2px]">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4.5 md:gap-12.5 pt-4.5 md:pt-6.25 px-0.5">
           <div>
             <h3 className="font-display font-semibold text-[clamp(1.7rem,3vw,2.7rem)] tracking-[-0.045em] leading-[1.1]">
               {project.title}
             </h3>
-            <p className="max-w-[580px] mt-[10px] text-muted leading-[1.6] text-[0.92rem]">{project.description}</p>
+            <p className="max-w-145 mt-2.5 text-muted leading-[1.6] text-[0.92rem]">{project.description}</p>
           </div>
 
           {Array.isArray(project.tags) && project.tags.length > 0 && (
             <ul
-              className="flex flex-wrap md:flex-nowrap items-start gap-[7px] list-none"
+              className="flex flex-wrap md:flex-nowrap items-start gap-1.75 list-none"
               aria-label={`${project.title} technologies and roles`}
             >
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="px-[10px] py-[7px] border border-line rounded-full text-muted text-[0.61rem] uppercase tracking-[0.06em] whitespace-nowrap"
+                  className="px-2.5 py-1.75 border border-line rounded-full text-muted text-[0.61rem] uppercase tracking-[0.06em] whitespace-nowrap"
                 >
                   {tag}
                 </li>
