@@ -1,23 +1,24 @@
 # Personal Web Portfolio - Rafi Kahfi Yugi
 
-Welcome to my personal web portfolio repository! This website showcases my journey, skills, and projects as an **Informatics Graduate & Web Developer**, built with a modern React stack.
+Personal web portfolio built with React, Vite, and Tailwind CSS v4, highlighting selected web projects, development toolkit, and background as an Informatics graduate and web developer.
 
 🌐 **Live Demo:** [https://rafikahfi.github.io](https://rafikahfi.github.io)
 
 ---
 
-## 🚀 Features & Highlights
+## ✨ Highlights
 
-- **Modern Tech Stack:** Built with React and Vite for blazing-fast performance and instant HMR.
-- **Utility-First Styling:** Styled using Tailwind CSS for clean, responsive, and consistent design.
-- **Adaptive & Responsive Layout:** Seamlessly tailored for both mobile and desktop screen sizes.
-- **Clean UI/UX:** Features carefully balanced visual hierarchy, modern typography, and structured components.
+- **Modular Architecture:** Organized into reusable UI components (`components/`), feature modules (`hero`, `projects`, `toolkit`, `about`), and centralized data files (`constants/`).
+- **Tailwind CSS v4 Styling:** Built with Tailwind CSS v4 utility classes, `@theme` tokens, and custom motion/reveal transitions in `src/index.css`.
+- **Responsive & Accessible:** Adapts smoothly across mobile, tablet, and desktop viewports with semantic landmarks, keyboard support, and ARIA attributes.
+- **Smooth Scroll Motion:** Features an entry reveal splash screen, scroll-aware navigation, and `IntersectionObserver`-driven section reveals.
 
 ## 🛠️ Tech Stack
 
 - **Framework:** React.js
 - **Build Tool:** Vite
-- **Styling:** Tailwind CSS
+- **Styling:** Tailwind CSS v4
+- **Icons & Typography:** `react-icons` (`Simple Icons`), `Manrope`, and `Inter`
 - **Language:** JavaScript (ES6+)
 
 ---
