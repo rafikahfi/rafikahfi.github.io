@@ -48,11 +48,11 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen flex flex-col">
+    <div id="top" className="min-h-screen flex flex-col bg-paper text-ink font-sans">
       <SplashScreen brandName={profileMeta.brandName} />
       <Navbar brandName={profileMeta.brandName} />
 
-      <main className="flex-1 flex flex-col" aria-label="Portfolio content">
+      <main className="flex-1 flex flex-col overflow-x-clip" aria-label="Portfolio content">
         <Hero />
         <Projects />
         <Toolkit />

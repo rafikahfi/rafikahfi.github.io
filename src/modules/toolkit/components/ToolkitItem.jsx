@@ -40,7 +40,10 @@ export default function ToolkitItem({ item, index }) {
   const orderNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <Reveal className="tool-item" delay={(index % 7) * 45}>
+    <Reveal
+      className="group relative min-h-[120px] sm:min-h-[142px] pt-[22px] px-[14px] pb-[16px] flex flex-col justify-between border-r border-b border-line transition-colors duration-250 hover:text-brand-blue hover:bg-[rgba(37,99,235,0.035)]"
+      delay={(index % 7) * 45}
+    >
       <div
         role="group"
         aria-label={`${item.name}, item ${orderNumber}`}
@@ -48,14 +51,24 @@ export default function ToolkitItem({ item, index }) {
         onMouseLeave={() => setIsHovered(false)}
         className="flex h-full w-full flex-col justify-between"
       >
-        <span className="tool-mark" aria-hidden="true">
+        <span
+          className="inline-flex items-center justify-start font-display font-semibold text-[1.8rem] leading-none tracking-[-0.08em] origin-bottom-left transition-transform duration-250 group-hover:-translate-y-[3px] group-hover:scale-[1.08]"
+          aria-hidden="true"
+        >
           <IconComponent
             style={{ color: isHovered ? item.hoverColor : "currentColor" }}
             className="h-8 w-8 transition-colors duration-200"
           />
         </span>
-        <span>{item.name}</span>
-        <i aria-hidden="true">{orderNumber}</i>
+
+        <span className="text-[0.72rem] font-medium">{item.name}</span>
+
+        <i
+          className="not-italic absolute right-[11px] top-[10px] text-[#a5a9b0] text-[0.46rem] leading-none"
+          aria-hidden="true"
+        >
+          {orderNumber}
+        </i>
       </div>
     </Reveal>
   );
