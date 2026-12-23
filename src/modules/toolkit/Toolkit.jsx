@@ -27,7 +27,7 @@ export default function Toolkit() {
       </Reveal>
 
       <div
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 border-t border-l border-line"
+        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-8 border-t border-l border-line"
         role="list"
         aria-label="Development tools and technologies"
       >

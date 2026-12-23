@@ -6,6 +6,8 @@ export const TOOLKIT_DATA = [
   { id: "tailwind", name: "Tailwind", iconKey: "tailwind", hoverColor: "#06B6D4" },
   { id: "vite", name: "Vite", iconKey: "vite", hoverColor: "#646CFF" },
   { id: "reactjs", name: "React.js", iconKey: "react", hoverColor: "#0EA5E9" },
+  { id: "reactnative", name: "React Native", iconKey: "reactnative", hoverColor: "#61DAFB" },
+  { id: "expo", name: "Expo", iconKey: "expo", hoverColor: "#000020" },
   { id: "typescript", name: "TypeScript", iconKey: "typescript", hoverColor: "#3178C6" },
   { id: "mongodb", name: "MongoDB", iconKey: "mongodb", hoverColor: "#18864b" },
   { id: "expressjs", name: "ExpressJS", iconKey: "express", hoverColor: "#111318" },
